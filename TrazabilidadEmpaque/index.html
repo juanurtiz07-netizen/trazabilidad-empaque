@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch Deck - Trazabilidad Empaque Power Apps</title>
+    <!-- Tailwind CSS para diseño impecable -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para iconografía moderna -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: fadeIn 0.6s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scanner-laser {
+            background: linear-gradient(180deg, rgba(239, 68, 68, 0) 0%, rgba(239, 68, 68, 1) 50%, rgba(239, 68, 68, 0) 100%);
+            animation: laserMove 2s infinite ease-in-out;
+        }
+
+        @keyframes laserMove {
+            0%, 100% {
+                top: 0%;
+            }
+            50% {
+                top: 100%;
+            }
+        }
+
+        /* Estilo para simular pantalla LCD industrial */
+        .status-terminal {
+            font-family: monospace;
+            background: #020617;
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col justify-between">
+
+    <!-- HEADER DE LA PRESENTACIÓN -->
+    <header class="px-8 py-4 bg-slate-900 border-b border-slate-800 flex justify-between items-center z-10">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center font-extrabold text-white text-xl shadow-lg shadow-orange-500/20">
+                U
+            </div>
+            <div>
+                <h1 class="text-sm font-bold tracking-wider text-slate-100 uppercase">UREBLOCK <span class="text-orange-500">DIGITAL</span></h1>
+                <p class="text-xs text-slate-400">Propuesta de Trazabilidad Inteligente — Área de Empaque</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1.5 rounded-full border border-slate-700 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Fase 1: Listo para Aprobación
+            </span>
+            <div class="text-xs text-slate-400" id="slide-progress">Diapositiva 1 de 8</div>
+        </div>
+    </header>
+
+    <!-- ÁREA DE DIAPOSITIVAS -->
+    <main class="flex-grow flex items-center justify-center px-6 md:px-12 py-4 overflow-hidden relative">
+        
+        <!-- DIAPOSITIVA 1: PORTADA -->
+        <div id="slide-1" class="slide active w-full max-w-6xl flex-col lg:flex-row gap-12 items-center justify-between">
+            <div class="space-y-6 lg:w-1/2">
+                <span class="text-xs font-semibold bg-orange-500/10 text-orange-400 border border-orange-500/30 px-3 py-1 rounded-full uppercase tracking-widest">PROPUESTA DE PROYECTO</span>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                    Trazabilidad de Empaque <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500">con Power Platform</span>
+                </h2>
+                <p class="text-lg text-slate-300 max-w-xl">
+                    Implementación de un sistema digital interactivo para la eliminación del registro en papel, cálculo de tiempos estándar, monitoreo de scrap y generación automática de lotes.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <div class="flex items-center gap-3 bg-slate-800/50 p-3 rounded-xl border border-slate-700/50">
+                        <i data-lucide="user" class="text-orange-400 w-5 h-5"></i>
+                        <div>
+                            <p class="text-[10px] text-slate-400 uppercase font-bold">Presenta:</p>
+                            <p class="text-sm font-semibold text-white">Emmanuel</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-800/50 p-3 rounded-xl border border-slate-700/50">
+                        <i data-lucide="target" class="text-amber-400 w-5 h-5"></i>
+                        <div>
+                            <p class="text-[10px] text-slate-400 uppercase font-bold">Ubicaciones del Piloto:</p>
+                            <p class="text-sm font-semibold text-white">Vallarta, Leaño, HSJ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/2 flex justify-center">
+                <!-- Ilustración visual del Carrito con Código QR -->
+                <div class="relative w-80 h-96 bg-slate-800/40 rounded-3xl border border-slate-700 p-6 shadow-2xl flex flex-col justify-between items-center overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-orange-500/10 to-transparent opacity-30"></div>
+                    <div class="text-center">
+                        <span class="text-xs text-slate-400 uppercase tracking-widest block mb-1">Activo Identificado</span>
+                        <h3 class="text-lg font-bold text-slate-200">Carrito de Material</h3>
+                    </div>
+                    
+                    <!-- Dibujo SVG del carrito metálico -->
+                    <svg class="w-48 h-48 text-slate-500 stroke-current" viewBox="0 0 100 100" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Estructura tubular -->
+                        <rect x="15" y="25" width="70" height="50" rx="3" />
+                        <line x1="15" y1="40" x2="85" y2="40" />
+                        <line x1="15" y1="55" x2="85" y2="55" />
+                        <line x1="35" y1="25" x2="35" y2="75" />
+                        <line x1="65" y1="25" x2="65" y2="75" />
+                        <!-- Manija -->
+                        <path d="M15 30 L5 30 L5 45" />
+                        <!-- Base con ruedas -->
+                        <line x1="10" y1="75" x2="90" y2="75" />
+                        <circle cx="25" cy="83" r="8" />
+                        <circle cx="75" cy="83" r="8" />
+                    </svg>
+
+                    <!-- Códigos QR simulados en las caras -->
+                    <div class="flex gap-3 justify-center items-center">
+                        <div class="p-2 bg-white rounded-lg shadow-lg border border-slate-200 animate-pulse flex flex-col items-center">
+                            <i data-lucide="qr-code" class="text-slate-900 w-10 h-10"></i>
+                            <span class="text-[8px] font-bold text-slate-900 mt-1">LADO 1</span>
+                        </div>
+                        <i data-lucide="refresh-cw" class="text-orange-400 animate-spin w-5 h-5"></i>
+                        <div class="p-2 bg-white rounded-lg shadow-lg border border-slate-200 animate-pulse flex flex-col items-center">
+                            <i data-lucide="qr-code" class="text-slate-900 w-10 h-10"></i>
+                            <span class="text-[8px] font-bold text-slate-900 mt-1">LADO 2</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-xs text-slate-400 text-center font-medium">Un QR único replicado en las <span class="text-orange-400 font-bold">4 caras</span> del carrito</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 2: EL PROBLEMA EN PISO -->
+        <div id="slide-2" class="slide w-full max-w-6xl flex-col justify-center gap-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">¿Por qué este proyecto?</span>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-white">El Reto de la Trazabilidad Visual en Empaque</h3>
+                <p class="text-slate-300">Actualmente, mover materiales a través de carritos sin un registro inteligente genera puntos ciegos críticos en la producción.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
+                        <i data-lucide="search" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Carritos No Localizables</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Falta de visibilidad sobre en qué parte de la planta, línea o proceso exacto está cada carrito con el material preparado, perdiendo tiempo en búsquedas físicas.
+                    </p>
+                </div>
+
+                <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400">
+                        <i data-lucide="hourglass" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">ETA Desconocido e Informal</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        No hay estimación matemática del tiempo de entrega de los kits. Los supervisores desconocen los cuellos de botella hasta que ya ocurrió el retraso en la línea.
+                    </p>
+                </div>
+
+                <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                        <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Riesgo en Calidad y Quejas</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Ante una queja de cliente sobre ensambles manuales erróneos, es sumamente complejo rastrear qué lote de material, en qué turno y qué operador lo empacó.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 3: LA SOLUCIÓN ERGONÓMICA DE CÓDIGOS QR -->
+        <div id="slide-3" class="slide w-full max-w-6xl flex-col justify-center gap-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Pilar 1: Ergonomía Total</span>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-white">Identificación de Carritos en 360°</h3>
+                <p class="text-slate-300">La innovación no solo está en el software, sino en cómo el operador interactúa físicamente con el sistema en el piso de empaque.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-8 items-center pt-4">
+                <div class="lg:w-1/2 space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex gap-4 items-start">
+                            <div class="w-8 h-8 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center font-bold text-sm shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">QR Replicado (4 Caras)</h4>
+                                <p class="text-sm text-slate-400">El carrito lleva exactamente la misma etiqueta de identificación en los cuatro lados. El operador nunca pierde tiempo rotando el carrito para escanear.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-8 h-8 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center font-bold text-sm shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Escaner a través de Cámara Integrada</h4>
+                                <p class="text-sm text-slate-400">La Power App utiliza el sensor de cámara de la tablet industrial a pie de línea de forma instantánea. No se requiere comprar pistolas lectoras adicionales.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-8 h-8 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center font-bold text-sm shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Durabilidad Industrial</h4>
+                                <p class="text-sm text-slate-400">Etiquetas laminadas de alta resistencia al arrastre y condiciones de producción del almacén.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 bg-slate-800/30 p-8 rounded-3xl border border-slate-700/60 w-full flex flex-col items-center relative">
+                    <!-- Representación de un operario escaneando -->
+                    <div class="relative w-full max-w-md h-64 bg-slate-900 rounded-2xl border border-slate-700/80 overflow-hidden flex items-center justify-center">
+                        <!-- Línea de escaneo láser -->
+                        <div class="absolute left-0 w-full h-1 bg-red-500 opacity-80 scanner-laser"></div>
+                        
+                        <!-- Dibujo de un QR gigante interactivo -->
+                        <div class="relative z-10 p-4 bg-white rounded-xl shadow-lg border border-slate-300">
+                            <i data-lucide="qr-code" class="text-slate-900 w-32 h-32"></i>
+                        </div>
+                        
+                        <!-- Mensaje flotante de lectura -->
+                        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-emerald-500 text-slate-950 font-bold px-4 py-1.5 rounded-full text-xs tracking-wider uppercase animate-bounce flex items-center gap-1.5 shadow-lg shadow-emerald-500/20">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Código Leído: CART-08
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3 text-center">Visualización del área de lectura instantánea de la Power App</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 4: EL SIMULADOR INTERACTIVO DE POWER APPS -->
+        <div id="slide-4" class="slide w-full max-w-6xl flex-col lg:flex-row gap-8 items-center">
+            
+            <!-- EXPLICACIÓN DE LA INTERFAZ -->
+            <div class="lg:w-5/12 space-y-6">
+                <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Simulación en Vivo</span>
+                <h3 class="text-3xl font-extrabold text-white">Power App: El Poka Yoke de Procesos</h3>
+                <p class="text-slate-300">
+                    Interactúa con el teléfono móvil de la derecha. Realiza el flujo completo como si fueras el operador en piso para ver cómo calcula el ETA y registra el lote.
+                </p>
+                
+                <div class="space-y-4 text-sm">
+                    <div class="flex items-center gap-3 bg-slate-800/40 p-3 rounded-xl border border-slate-700/50">
+                        <div class="w-8 h-8 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center font-bold">1</div>
+                        <p class="text-slate-300">Haz clic en **Simular Escaneo** para leer el código QR del carrito.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-800/40 p-3 rounded-xl border border-slate-700/50">
+                        <div class="w-8 h-8 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center font-bold">2</div>
+                        <p class="text-slate-300">Captura la cantidad de kits y selecciona la ubicación/proceso.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-800/40 p-3 rounded-xl border border-slate-700/50">
+                        <div class="w-8 h-8 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center font-bold">3</div>
+                        <p class="text-slate-300">Observa el **ETA calculado** al instante con los estándares de Ingeniería.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULADOR DIGITAL SMARTPHONE -->
+            <div class="lg:w-7/12 flex justify-center w-full">
+                <div class="relative w-80 md:w-96 bg-slate-950 border-[6px] border-slate-800 rounded-[40px] shadow-2xl p-4 overflow-hidden" style="height: 560px;">
+                    <!-- Cámara frontal de adorno -->
+                    <div class="absolute top-2 left-1/2 -translate-x-1/2 w-28 h-5 bg-slate-800 rounded-full z-20 flex justify-center items-center">
+                        <div class="w-3.5 h-3.5 rounded-full bg-slate-900 border border-slate-700"></div>
+                    </div>
+                    
+                    <!-- INTERFAZ INTERACTIVA DE LA APP -->
+                    <div class="h-full flex flex-col justify-between pt-6 text-slate-200">
+                        
+                        <!-- APP HEADER -->
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-2">
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-6 h-6 bg-orange-500 rounded flex items-center justify-center text-xs font-bold text-white">UP</div>
+                                <span class="text-xs font-bold tracking-wide">Ureblock Pack</span>
+                            </div>
+                            <!-- Operador identificado -->
+                            <div class="text-right">
+                                <p class="text-[9px] text-slate-500 uppercase font-bold">Operador:</p>
+                                <p class="text-[10px] text-orange-400 font-semibold">emmanuel@ureblock.com.mx</p>
+                            </div>
+                        </div>
+
+                        <!-- CONTENIDO DINÁMICO DE LA APP (PASO A PASO) -->
+                        <div class="flex-grow flex flex-col justify-start overflow-y-auto py-2" id="app-body">
+                            
+                            <!-- PASO 1: ESCANEAR CARRITO -->
+                            <div id="app-step-1" class="space-y-4 py-4 flex flex-col items-center justify-center h-full text-center">
+                                <div class="w-16 h-16 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-500 border border-orange-500/20">
+                                    <i data-lucide="qr-code" class="w-8 h-8 animate-pulse"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <h4 class="font-bold text-base text-white">Escanear Carrito</h4>
+                                    <p class="text-xs text-slate-400 max-w-[200px] mx-auto">Coloca la cámara frente a una de las 4 caras del carrito para comenzar.</p>
+                                </div>
+                                
+                                <button onclick="simulateScan()" class="mt-4 px-6 py-2.5 bg-orange-500 hover:bg-orange-600 active:scale-95 text-slate-950 font-bold rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-orange-500/20 transition-all">
+                                    <i data-lucide="camera" class="w-4 h-4"></i> Simular Escaneo
+                                </button>
+                            </div>
+
+                            <!-- PASO 1.5: ANIMACIÓN DE ESCANER -->
+                            <div id="app-step-scanning" class="hidden flex-col items-center justify-center h-full py-8 text-center space-y-4">
+                                <div class="relative w-44 h-44 bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden flex items-center justify-center">
+                                    <div class="absolute left-0 w-full h-1 bg-red-500 scanner-laser"></div>
+                                    <i data-lucide="qr-code" class="text-slate-600 w-24 h-24"></i>
+                                </div>
+                                <p class="text-xs font-semibold text-orange-400 tracking-wider uppercase animate-pulse">Buscando QR del Carrito...</p>
+                            </div>
+
+                            <!-- PASO 2: CARGA DE DATOS Y UBICACIÓN -->
+                            <div id="app-step-2" class="hidden space-y-3 text-left">
+                                <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="check-circle" class="text-emerald-500 w-5 h-5"></i>
+                                        <div>
+                                            <p class="text-[9px] text-slate-500 font-bold uppercase">Activo Detectado:</p>
+                                            <p class="text-xs font-bold text-emerald-400">Carrito ID: <span id="scanned-cart-id">CRT-08</span></p>
+                                        </div>
+                                    </div>
+                                    <button onclick="resetApp()" class="text-[10px] text-slate-500 hover:text-slate-300 underline">Reiniciar</button>
+                                </div>
+
+                                <!-- FORMULARIO DE CAPTURA -->
+                                <div class="space-y-2">
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Producto / No. Parte</label>
+                                        <select id="app-product" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs font-medium text-slate-200 focus:outline-none focus:border-orange-500" onchange="calculateAppEta()">
+                                            <option value="KIT-11107-A">KIT-11107-A (Arriba)</option>
+                                            <option value="KIT-11107-B">KIT-11107-B (Abajo)</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Ubicación / Proceso</label>
+                                        <select id="app-location" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs font-medium text-slate-200 focus:outline-none focus:border-orange-500" onchange="calculateAppEta()">
+                                            <optgroup label="11107-Arriba (85s total)">
+                                                <option value="Arriba - Linea 1">Arriba - Línea 1</option>
+                                                <option value="Arriba - Linea 2">Arriba - Línea 2</option>
+                                                <option value="Arriba - Linea 3">Arriba - Línea 3</option>
+                                                <option value="Arriba - Linea 4">Arriba - Línea 4</option>
+                                            </optgroup>
+                                            <optgroup label="11107-Abajo (170s total)">
+                                                <option value="Abajo - Suajadora Smart">Abajo - Suajadora Smart</option>
+                                                <option value="Abajo - Pegadora SMART">Abajo - Pegadora SMART</option>
+                                            </optgroup>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Cantidad de Kits Cargados</label>
+                                        <input id="app-qty" type="number" value="10" min="1" max="200" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs font-bold text-slate-200 focus:outline-none focus:border-orange-500" oninput="calculateAppEta()">
+                                    </div>
+                                </div>
+
+                                <!-- TARJETA DE CÁLCULO DE ETA AUTOMÁTICO -->
+                                <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[10px] text-amber-400 uppercase font-bold flex items-center gap-1">
+                                            <i data-lucide="clock" class="w-3.5 h-3.5 animate-spin"></i> Tiempo Estándar Calculado
+                                        </span>
+                                        <span class="text-xs font-extrabold text-white" id="app-eta-text">14m 10s</span>
+                                    </div>
+                                    <p class="text-[10px] text-slate-400 leading-normal">
+                                        Calculado para <span id="app-summary-text">10 kits</span> en <span id="app-summary-proc">Arriba (L1)</span>.
+                                    </p>
+                                </div>
+
+                                <button onclick="submitAppData()" class="w-full mt-2 py-2.5 bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-bold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:from-orange-600 hover:to-amber-600 shadow-lg shadow-orange-500/10 transition-all">
+                                    <i data-lucide="check" class="w-4 h-4"></i> Registrar Entrada
+                                </button>
+                            </div>
+
+                            <!-- PASO 3: ÉXITO Y GENERACIÓN DE LOTE -->
+                            <div id="app-step-success" class="hidden space-y-4 py-6 text-center h-full flex flex-col justify-center">
+                                <div class="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mx-auto">
+                                    <i data-lucide="check" class="w-8 h-8"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <h4 class="font-extrabold text-base text-white">¡Registro Exitoso!</h4>
+                                    <p class="text-xs text-slate-400">Se ha creado el lote de producción y actualizado la base de datos de consulta activa.</p>
+                                </div>
+
+                                <div class="bg-slate-900 border border-slate-800 p-3 rounded-xl space-y-1">
+                                    <span class="text-[9px] text-slate-500 font-bold uppercase block">Lote Generado:</span>
+                                    <span class="text-sm font-black text-orange-400 tracking-wider" id="generated-lote-code">LOTE-260519-L1-T1</span>
+                                </div>
+
+                                <button onclick="resetApp()" class="w-full py-2 bg-slate-900 border border-slate-800 hover:bg-slate-800 text-xs font-semibold text-slate-300 rounded-xl transition-all">
+                                    Escanear Siguiente Carrito
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <!-- APP FOOTER -->
+                        <div class="border-t border-slate-900 pt-2 text-center text-[9px] text-slate-600 font-medium tracking-wide uppercase">
+                            Infraestructura Estándar MS Office 365
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 5: BASE DE DATOS EN TIEMPO REAL (SHAREPOINT) -->
+        <div id="slide-5" class="slide w-full max-w-6xl flex-col justify-center gap-6">
+            <div class="flex justify-between items-end">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Pilar 3 & 4: Consulta Activa</span>
+                    <h3 class="text-3xl font-extrabold text-white">Base de Datos de Trazabilidad en SharePoint</h3>
+                    <p class="text-slate-300 text-sm">Monitoreo en tiempo real de los carritos en piso. Esta base de datos recibe las actualizaciones instantáneas de la Power App.</p>
+                </div>
+                <!-- Indicador de conexión -->
+                <div class="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-3 py-1 rounded-lg text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live Link Activo
+                </div>
+            </div>
+
+            <!-- TABLA DIGITAL MAESTRA -->
+            <div class="bg-slate-900/60 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+                <div class="p-4 bg-slate-900 border-b border-slate-800 flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                        <i data-lucide="database" class="w-4 h-4 text-orange-400"></i> Tabla: Trazabilidad_Activa (Módulo SharePoint)
+                    </span>
+                    <button onclick="reloadTable()" class="text-[10px] bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 px-2.5 py-1 rounded-md font-semibold flex items-center gap-1.5 transition-all">
+                        <i data-lucide="refresh-cw" class="w-3 h-3"></i> Recargar
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950/80 border-b border-slate-800 text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                                <th class="p-3 pl-6">ID Carrito</th>
+                                <th class="p-3">No. Parte</th>
+                                <th class="p-3">Cant.</th>
+                                <th class="p-3">Línea/Ubicación</th>
+                                <th class="p-3">Operador (Dueño)</th>
+                                <th class="p-3">Lote Generado</th>
+                                <th class="p-3">Registro Entrada</th>
+                                <th class="p-3 pr-6 text-right">ETA Programado</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-xs text-slate-300 divide-y divide-slate-800" id="live-table-body">
+                            <!-- Datos por defecto -->
+                            <tr class="hover:bg-slate-800/20 transition-colors">
+                                <td class="p-3 pl-6 font-bold text-slate-200">CRT-03</td>
+                                <td class="p-3">KIT-11107-A</td>
+                                <td class="p-3 font-semibold">25</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-slate-800 text-slate-300 rounded border border-slate-700 text-[10px]">Arriba - Línea 2</span></td>
+                                <td class="p-3 font-medium">alberto.gomez@ureblock.com</td>
+                                <td class="p-3 text-orange-400 font-mono text-[10px]">LOTE-260519-L2-T1</td>
+                                <td class="p-3 text-slate-400 text-[11px]">Hoy, 08:12 AM</td>
+                                <td class="p-3 pr-6 text-right text-emerald-400 font-bold">Hoy, 08:47 AM</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/20 transition-colors">
+                                <td class="p-3 pl-6 font-bold text-slate-200">CRT-14</td>
+                                <td class="p-3">KIT-11107-B</td>
+                                <td class="p-3 font-semibold">15</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-slate-800 text-slate-300 rounded border border-slate-700 text-[10px]">Abajo - Suajado</span></td>
+                                <td class="p-3 font-medium">marina.ruiz@ureblock.com</td>
+                                <td class="p-3 text-orange-400 font-mono text-[10px]">LOTE-260519-SUA-T1</td>
+                                <td class="p-3 text-slate-400 text-[11px]">Hoy, 07:55 AM</td>
+                                <td class="p-3 pr-6 text-right text-amber-400 font-bold">Hoy, 08:37 AM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <p class="text-xs text-slate-400 text-center italic">Tip: Vuelve a la diapositiva anterior, registra un nuevo carrito en el simulador móvil, ¡y verás cómo aparece mágicamente aquí en tiempo real!</p>
+        </div>
+
+        <!-- DIAPOSITIVA 6: PARÁMETROS DE INGENIERÍA -->
+        <div id="slide-6" class="slide w-full max-w-6xl flex-col justify-center gap-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Ingeniería de Procesos</span>
+                <h3 class="text-3xl font-extrabold text-white">Integración de Tiempos Estándar</h3>
+                <p class="text-slate-300 text-sm">La Power App calcula automáticamente los tiempos de entrega sin margen de error, multiplicando el volumen por los tiempos estándar de Ingeniería.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch pt-4">
+                <!-- Estructura matemática del cálculo -->
+                <div class="bg-slate-900/50 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="text-xs font-bold text-orange-400 uppercase tracking-widest block">Lógica del Algoritmo</span>
+                        <h4 class="text-lg font-bold text-white">Fórmula de Estimación de Entrega (ETA)</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Al iniciar un lote, el sistema captura la hora inicial y le suma el tiempo total estándar del kit multiplicado por el volumen de piezas, alertando ante desviaciones.
+                        </p>
+                    </div>
+
+                    <div class="status-terminal p-4 rounded-xl mt-4 font-mono text-xs text-slate-300 space-y-1 border-l-4 border-orange-500">
+                        <p class="text-slate-500">// Cálculo de Tiempo Estándar por Kit</p>
+                        <p><span class="text-orange-400">T_Total</span> = T_Hotmelt + T_Armado + T_Consolidado</p>
+                        <p><span class="text-orange-400">ETA</span> = Hora_Entrada + (Cantidad_Kits * T_Total)</p>
+                        <br>
+                        <p class="text-emerald-400">Ejemplo 11107-Arriba (85s total):</p>
+                        <p>10 kits * 85s = 850 segundos (14 minutos, 10 segundos)</p>
+                    </div>
+                </div>
+
+                <!-- Tabla de Tiempos Estándar -->
+                <div class="bg-slate-900/50 p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-widest block">Valores del Catálogo de Ingeniería</span>
+                    
+                    <div class="space-y-3">
+                        <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 flex justify-between items-center">
+                            <div>
+                                <h5 class="text-xs font-bold text-white">11107-Arriba (Líneas 1-4)</h5>
+                                <p class="text-[10px] text-slate-400">Hotmelt (5s) + Armado (60s) + Consolidar (20s)</p>
+                            </div>
+                            <span class="text-sm font-extrabold text-orange-400 bg-orange-500/10 px-3 py-1 rounded-lg border border-orange-500/20">85s / Kit</span>
+                        </div>
+
+                        <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 flex justify-between items-center">
+                            <div>
+                                <h5 class="text-xs font-bold text-white">11107-Abajo (Suajado y Procesos)</h5>
+                                <p class="text-[10px] text-slate-400">Suajado (10s) + Desbarbe (20s) + Pegado (30s)</p>
+                            </div>
+                            <span class="text-sm font-extrabold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/20">170s / Kit</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-slate-500 italic">La base de datos central de tiempos estándar puede ser editada por Ingeniería sin necesidad de reprogramar la aplicación.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 7: ROADMAP DE ESCALABILIDAD -->
+        <div id="slide-7" class="slide w-full max-w-6xl flex-col justify-center gap-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Escalabilidad de Negocio</span>
+                <h3 class="text-3xl font-extrabold text-white">Roadmap de Desarrollo y Conexión</h3>
+                <p class="text-slate-300 text-sm">Este proyecto está estructurado de manera ágil. El arranque actual servirá como base para integrar la planeación global e inventarios.</p>
+            </div>
+
+            <!-- TIMELINE VISUAL -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 relative">
+                <!-- Flechas conectores traseras -->
+                <div class="hidden md:block absolute top-1/2 left-[15%] right-[15%] h-0.5 bg-slate-800 z-0"></div>
+
+                <!-- Fase 1 -->
+                <div class="bg-slate-900/40 p-6 rounded-2xl border border-orange-500/30 space-y-4 z-10 relative">
+                    <span class="text-xs font-black text-orange-400 uppercase tracking-widest block bg-orange-500/10 px-2.5 py-1 rounded border border-orange-500/20 w-max">FASE 1: HOY</span>
+                    <h4 class="text-lg font-bold text-white">Control de Piso & Trazabilidad</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Control físico en carritos mediante QR, Power App de empaque, cálculo de tiempos estándar en piso y registro de históricos en SharePoint sin costos de licenciamiento premium.
+                    </p>
+                </div>
+
+                <!-- Fase 2 -->
+                <div class="bg-slate-900/40 p-6 rounded-2xl border border-slate-800 space-y-4 z-10 relative">
+                    <span class="text-xs font-black text-slate-400 uppercase tracking-widest block bg-slate-800 px-2.5 py-1 rounded border border-slate-700 w-max">FASE 2: MEDIANO PLAZO</span>
+                    <h4 class="text-lg font-bold text-white">Macro de Planificación</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Migración de las reglas de negocio de tu macro de Excel para automatizar la cantidad de material en el almacén de empaque y distribución entre sucursales de la empresa.
+                    </p>
+                </div>
+
+                <!-- Fase 3 -->
+                <div class="bg-slate-900/40 p-6 rounded-2xl border border-slate-800 space-y-4 z-10 relative">
+                    <span class="text-xs font-black text-slate-400 uppercase tracking-widest block bg-slate-800 px-2.5 py-1 rounded border border-slate-700 w-max">FASE 3: LARGO PLAZO</span>
+                    <h4 class="text-lg font-bold text-white">Conexión con JD Edwards (JDE)</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Enlace contable y operativo mediante conectores dedicados de Power Platform de Microsoft, permitiendo que el movimiento físico de los carritos afecte los inventarios del ERP corporativo.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 8: PLAN DE TRABAJO Y SIGUIENTES PASOS -->
+        <div id="slide-8" class="slide w-full max-w-6xl flex-col justify-center gap-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Ejecución Inmediata</span>
+                <h3 class="text-3xl font-extrabold text-white">Arranque del Proyecto (4 Semanas)</h3>
+                <p class="text-slate-300 text-sm">Cronograma estimado para liberar el piloto funcional y empezar a generar históricos en los tres sitios.</p>
+            </div>
+
+            <!-- GANTT SIMPLIFICADO -->
+            <div class="bg-slate-900/50 p-6 rounded-2xl border border-slate-800 space-y-4 pt-6">
+                <div class="space-y-3.5">
+                    <!-- Semana 1 -->
+                    <div class="flex flex-col md:flex-row md:items-center gap-2 justify-between">
+                        <div class="w-48 shrink-0 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-orange-500"></span>
+                            <span class="text-xs font-bold text-white">Semana 1: Infraestructura QR</span>
+                        </div>
+                        <div class="flex-grow bg-slate-950 rounded-lg overflow-hidden h-6 flex items-center px-3 border border-slate-800">
+                            <div class="bg-gradient-to-r from-orange-500 to-amber-500 h-3 rounded-full" style="width: 25%;"></div>
+                            <span class="text-[9px] text-slate-400 ml-3">Creación de base de datos e impresión de etiquetas QR en 4 lados.</span>
+                        </div>
+                    </div>
+
+                    <!-- Semana 2 -->
+                    <div class="flex flex-col md:flex-row md:items-center gap-2 justify-between">
+                        <div class="w-48 shrink-0 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                            <span class="text-xs font-bold text-white">Semana 2: Desarrollo Power App</span>
+                        </div>
+                        <div class="flex-grow bg-slate-950 rounded-lg overflow-hidden h-6 flex items-center px-3 border border-slate-800">
+                            <div class="bg-gradient-to-r from-orange-500 to-amber-500 h-3 rounded-full" style="width: 50%;"></div>
+                            <span class="text-[9px] text-slate-400 ml-3 font-semibold text-amber-400">Lógica de cálculos de Tiempos Estándar e Interfaz.</span>
+                        </div>
+                    </div>
+
+                    <!-- Semana 3 -->
+                    <div class="flex flex-col md:flex-row md:items-center gap-2 justify-between">
+                        <div class="w-48 shrink-0 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+                            <span class="text-xs font-bold text-white">Semana 3: Automatización Lotes</span>
+                        </div>
+                        <div class="flex-grow bg-slate-950 rounded-lg overflow-hidden h-6 flex items-center px-3 border border-slate-800">
+                            <div class="bg-gradient-to-r from-orange-500 to-amber-500 h-3 rounded-full" style="width: 75%;"></div>
+                            <span class="text-[9px] text-slate-400 ml-3">Flujo en Power Automate para códigos de lote únicos.</span>
+                        </div>
+                    </div>
+
+                    <!-- Semana 4 -->
+                    <div class="flex flex-col md:flex-row md:items-center gap-2 justify-between">
+                        <div class="w-48 shrink-0 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            <span class="text-xs font-bold text-white">Semana 4: Capacitación & Go-Live</span>
+                        </div>
+                        <div class="flex-grow bg-slate-950 rounded-lg overflow-hidden h-6 flex items-center px-3 border border-slate-800">
+                            <div class="bg-gradient-to-r from-orange-500 to-amber-500 h-3 rounded-full" style="width: 100%;"></div>
+                            <span class="text-[9px] text-slate-400 ml-3">Lanzamiento en los 3 sitios y firma oficial de "Luz Verde".</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-800 pt-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-[11px] text-slate-400">Solicitud de arranque: **1.** Aprobación para pilotos en Vallarta, Leaño, HSJ. **2.** Coordinación para etiquetado de primeros carritos.</p>
+                    <button onclick="approveProject()" id="btn-approve" class="px-6 py-2 bg-emerald-500 text-slate-950 hover:bg-emerald-600 active:scale-95 font-bold rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-emerald-500/10 transition-all">
+                        <i data-lucide="check-square" class="w-4 h-4"></i> Autorizar Proyecto (Dar Luz Verde)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER NAVEGADOR -->
+    <footer class="px-8 py-4 bg-slate-900 border-t border-slate-800 flex justify-between items-center z-10">
+        <div class="flex gap-2">
+            <button onclick="changeSlide(-1)" class="p-2 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 rounded-lg border border-slate-700 transition-all" title="Anterior (Flecha Izquierda)">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <button onclick="changeSlide(1)" class="p-2 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 rounded-lg border border-slate-700 transition-all" title="Siguiente (Flecha Derecha / Espacio)">
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+        
+        <!-- Puntos navegadores para ir directo a una slide -->
+        <div class="flex gap-2" id="slide-dots">
+            <!-- Autogenerados por JS -->
+        </div>
+
+        <div class="text-xs text-slate-400 font-medium">
+            Emmanuel • Ingeniería de Digitalización Ureblock
+        </div>
+    </footer>
+
+    <!-- SONIDOS Y ALERTAS SIMULADOS (No dependientes de audio físico, alertas visuales) -->
+    <div id="toast-container" class="fixed top-20 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+    <script>
+        // Configuración de las Diapositivas
+        let currentSlide = 1;
+        const totalSlides = 8;
+        
+        // Simulación de Estado Global
+        let customCartRegistered = null;
+
+        // Inicializar iconos y navegador de puntos
+        window.onload = function() {
+            lucide.createIcons();
+            buildDots();
+            updateNavigation();
+            calculateAppEta(); // Primer cálculo automático del simulador
+        };
+
+        // Construir los puntos indicadores de slides
+        function buildDots() {
+            const container = document.getElementById('slide-dots');
+            container.innerHTML = '';
+            for(let i = 1; i <= totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.className = `w-3 h-3 rounded-full transition-all border ${i === 1 ? 'bg-orange-500 border-orange-500 scale-125' : 'bg-slate-800 border-slate-700 hover:bg-slate-700'}`;
+                btn.onclick = () => goToSlide(i);
+                btn.id = `dot-${i}`;
+                container.appendChild(btn);
+            }
+        }
+
+        // Navegación de Diapositivas
+        function changeSlide(direction) {
+            let next = currentSlide + direction;
+            if (next >= 1 && next <= totalSlides) {
+                goToSlide(next);
+            }
+        }
+
+        function goToSlide(slideIndex) {
+            // Quitar clase activa del actual
+            document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+            
+            // Colocar clase activa al nuevo
+            currentSlide = slideIndex;
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+            
+            // Actualizar interfaz
+            updateNavigation();
+        }
+
+        function updateNavigation() {
+            document.getElementById('slide-progress').innerText = `Diapositiva ${currentSlide} de ${totalSlides}`;
+            
+            // Actualizar puntos
+            for(let i = 1; i <= totalSlides; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (dot) {
+                    if (i === currentSlide) {
+                        dot.className = "w-3 h-3 rounded-full transition-all border bg-orange-500 border-orange-500 scale-125";
+                    } else {
+                        dot.className = "w-3 h-3 rounded-full transition-all border bg-slate-800 border-slate-700 hover:bg-slate-700";
+                    }
+                }
+            }
+        }
+
+        // Controles de Teclado
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                event.preventDefault();
+                changeSlide(1);
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                changeSlide(-1);
+            }
+        });
+
+        // SIMULACIÓN DE POWER APP (INTERACCIONES)
+        function simulateScan() {
+            document.getElementById('app-step-1').classList.add('hidden');
+            document.getElementById('app-step-scanning').classList.remove('hidden');
+            
+            // Simular retraso de escaneo industrial
+            setTimeout(() => {
+                document.getElementById('app-step-scanning').classList.add('hidden');
+                document.getElementById('app-step-2').classList.remove('hidden');
+                
+                // Asignar ID de carrito aleatorio para mayor realismo
+                const cartId = `CRT-${Math.floor(Math.random() * 15) + 1}`;
+                document.getElementById('scanned-cart-id').innerText = cartId;
+                calculateAppEta();
+                
+                showToast("¡Carrito Escaneado Correctamente!", "emerald");
+            }, 1800);
+        }
+
+        function calculateAppEta() {
+            const qty = parseInt(document.getElementById('app-qty').value) || 0;
+            const proc = document.getElementById('app-location').value;
+            
+            // Determinar tiempo estándar basado en catálogo de ingeniería
+            let unitSeconds = 85; // 11107-Arriba por defecto
+            let procTitle = "Arriba";
+            if (proc.includes("Abajo")) {
+                unitSeconds = 170; // 11107-Abajo
+                procTitle = "Abajo";
+            }
+            
+            const totalSeconds = qty * unitSeconds;
+            
+            // Formatear tiempo a legibilidad humana
+            let timeText = "";
+            if (totalSeconds >= 3600) {
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                timeText = `${hours}h ${minutes}m`;
+            } else {
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+                timeText = `${minutes}m ${seconds}s`;
+            }
+            
+            document.getElementById('app-eta-text').innerText = timeText;
+            document.getElementById('app-summary-text').innerText = `${qty} kits`;
+            document.getElementById('app-summary-proc').innerText = proc;
+        }
+
+        function submitAppData() {
+            const cartId = document.getElementById('scanned-cart-id').innerText;
+            const product = document.getElementById('app-product').value;
+            const qty = document.getElementById('app-qty').value;
+            const proc = document.getElementById('app-location').value;
+            const eta = document.getElementById('app-eta-text').innerText;
+            
+            // Generar Lote
+            const d = new Date();
+            const yymmdd = d.toISOString().slice(2, 10).replace(/-/g, "");
+            const lineCode = proc.includes("Linea 1") ? "L1" : (proc.includes("Linea 2") ? "L2" : "L-GEN");
+            const loteCode = `LOTE-${yymmdd}-${lineCode}-T1`;
+            
+            // Guardar en el estado para actualizar la tabla del dashboard
+            customCartRegistered = {
+                cartId,
+                product,
+                qty,
+                location: proc,
+                lote: loteCode,
+                eta: eta
+            };
+
+            document.getElementById('generated-lote-code').innerText = loteCode;
+            
+            // Cambiar de pantalla en la app
+            document.getElementById('app-step-2').classList.add('hidden');
+            document.getElementById('app-step-success').classList.remove('hidden');
+            
+            showToast("Registro guardado en base de datos", "blue");
+            
+            // Actualizar la tabla del dashboard dinámicamente
+            updateSharePointDashboard();
+        }
+
+        function updateSharePointDashboard() {
+            if (!customCartRegistered) return;
+            
+            const tableBody = document.getElementById('live-table-body');
+            
+            // Agregar fila arriba con animación especial
+            const tr = document.createElement('tr');
+            tr.className = "hover:bg-slate-800/20 transition-colors bg-orange-500/10 border-l-2 border-orange-500";
+            
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            // Estimar hora exacta de entrega
+            const etaMinutes = parseInt(customCartRegistered.eta) || 15;
+            const etaDate = new Date(now.getTime() + etaMinutes * 60000);
+            const etaTimeStr = etaDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            tr.innerHTML = `
+                <td class="p-3 pl-6 font-bold text-orange-400">${customCartRegistered.cartId}</td>
+                <td class="p-3">${customCartRegistered.product}</td>
+                <td class="p-3 font-semibold">${customCartRegistered.qty}</td>
+                <td class="p-3"><span class="px-2 py-0.5 bg-orange-500/10 text-orange-400 rounded border border-orange-500/20 text-[10px]">${customCartRegistered.location}</span></td>
+                <td class="p-3 font-medium">emmanuel@ureblock.com.mx</td>
+                <td class="p-3 text-orange-400 font-mono text-[10px] font-bold">${customCartRegistered.lote}</td>
+                <td class="p-3 text-slate-400 text-[11px]">Hoy, ${timeStr}</td>
+                <td class="p-3 pr-6 text-right text-emerald-400 font-bold">Hoy, ${etaTimeStr}</td>
+            `;
+            
+            // Insertar al inicio de la tabla
+            tableBody.insertBefore(tr, tableBody.firstChild);
+        }
+
+        function resetApp() {
+            document.getElementById('app-step-success').classList.add('hidden');
+            document.getElementById('app-step-2').classList.add('hidden');
+            document.getElementById('app-step-scanning').classList.add('hidden');
+            document.getElementById('app-step-1').classList.remove('hidden');
+            
+            // Valores por defecto
+            document.getElementById('app-qty').value = "10";
+        }
+
+        function reloadTable() {
+            showToast("Actualizando datos de SharePoint...", "amber");
+            // Breve parpadeo de simulación
+            const body = document.getElementById('live-table-body');
+            body.style.opacity = "0.3";
+            setTimeout(() => {
+                body.style.opacity = "1";
+                showToast("Conexión con SharePoint: Al día.", "emerald");
+            }, 800);
+        }
+
+        // FUNCIÓN APROBAR PROYECTO (DIAPOSITIVA FINAL)
+        function approveProject() {
+            const btn = document.getElementById('btn-approve');
+            btn.className = "px-6 py-2 bg-emerald-600 text-white font-bold rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-emerald-500/30 border border-emerald-400";
+            btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> ¡Luz Verde Concedida!`;
+            
+            showToast("🎉 ¡Felicidades! Proyecto Aprobado para Arranque", "emerald");
+            
+            // Lanzar mini confeti simulado
+            for (let i = 0; i < 15; i++) {
+                setTimeout(spawnConfetti, i * 80);
+            }
+        }
+
+        // Toast de notificación moderno
+        function showToast(message, color) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = "bg-slate-900 border-slate-800 text-slate-200";
+            if (color === "emerald") bgClass = "bg-emerald-950/90 border-emerald-500/30 text-emerald-400";
+            if (color === "orange") bgClass = "bg-orange-950/90 border-orange-500/30 text-orange-400";
+            if (color === "amber") bgClass = "bg-amber-950/90 border-amber-500/30 text-amber-400";
+            if (color === "blue") bgClass = "bg-blue-950/90 border-blue-500/30 text-blue-400";
+
+            toast.className = `p-3.5 rounded-xl border ${bgClass} shadow-xl flex items-center gap-3 animate-fadeIn text-xs font-semibold pointer-events-auto`;
+            toast.innerHTML = `<i data-lucide="info" class="w-4 h-4 shrink-0"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(-10px)";
+                toast.style.transition = "all 0.4s ease-out";
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // Efecto confeti simple para el "Luz Verde"
+        function spawnConfetti() {
+            const div = document.createElement('div');
+            const colors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#f43f5e'];
+            const randColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            div.style.position = 'fixed';
+            div.style.bottom = '10%';
+            div.style.right = `${10 + Math.random() * 20}%`;
+            div.style.width = '8px';
+            div.style.height = '15px';
+            div.style.backgroundColor = randColor;
+            div.style.borderRadius = '2px';
+            div.style.transform = `rotate(${Math.random() * 360}deg)`;
+            div.style.zIndex = '9999';
+            
+            document.body.appendChild(div);
+
+            // Trayectoria hacia arriba y lados
+            let velocityX = (Math.random() - 0.5) * 10;
+            let velocityY = -15 - Math.random() * 10;
+            let gravity = 0.6;
+            
+            let pos = { x: parseFloat(div.style.right), y: 10 };
+            
+            const interval = setInterval(() => {
+                velocityY += gravity;
+                pos.y += velocityY;
+                // Convertir velocidad x a porcentaje aproximado
+                pos.x += velocityX * 0.1;
+                
+                div.style.bottom = `${pos.y}%`;
+                div.style.right = `${pos.x}%`;
+                
+                if (pos.y < -5) {
+                    clearInterval(interval);
+                    div.remove();
+                }
+            }, 25);
+        }
+    </script>
+</body>
+</html>
